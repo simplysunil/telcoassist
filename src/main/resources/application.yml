@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: telcoassist
+
+server:
+  port: 8080
+
+# Expose only what is needed: least privilege, even for ops endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true   # liveness/readiness endpoints, used later by Kubernetes (Week 17)
